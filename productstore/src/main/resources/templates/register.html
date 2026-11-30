@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация сотрудника</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f3f6f4;
+        color: #26352b;
+    }
+
+    header {
+        background: #26734d;
+        color: white;
+        padding: 22px 40px;
+    }
+
+    main {
+        max-width: 500px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+    }
+
+    h2 { color: #26734d; }
+
+    label {
+        display: block;
+        margin: 17px 0 7px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d5ded8;
+        border-radius: 6px;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 25px;
+        padding: 13px;
+        background: #26734d;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    .error {
+        color: #c0392b;
+        margin-top: 12px;
+    }
+
+    .login-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #26734d;
+        text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Продуктовый магазин</h1>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Регистрация сотрудника</h2>
+
+    <p>Заполните данные для создания учетной записи.</p>
+
+    <form th:action="@{/register}"
+          th:object="${user}"
+          method="post">
+
+      <label>ФИО</label>
+      <input type="text" th:field="*{fullName}"
+             placeholder="Иванов Иван Иванович" required>
+
+      <label>Логин</label>
+      <input type="text" th:field="*{username}"
+             placeholder="Придумайте логин" required>
+
+      <label>Электронная почта</label>
+      <input type="email" th:field="*{email}"
+             placeholder="example@mail.ru" required>
+
+      <label>Пароль</label>
+      <input type="password" th:field="*{password}"
+             placeholder="Минимум 6 символов"
+             minlength="6" required>
+
+      <div class="error"
+           th:if="${error}"
+           th:text="${error}"></div>
+
+      <button type="submit">Зарегистрироваться</button>
+    </form>
+
+    <a class="login-link" href="/login">
+      Уже есть аккаунт? Войти
+    </a>
+  </section>
+</main>
+
+</body>
+</html>

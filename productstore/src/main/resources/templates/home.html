@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продуктовый магазин</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6f4;
+            color: #26352b;
+        }
+
+        header {
+            background: #26734d;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: white;
+            padding: 15px 40px;
+            box-shadow: 0 2px 6px #00000010;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #26734d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            color: #26734d;
+            margin-top: 0;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #00000008;
+        }
+
+        .card h3 {
+            color: #26734d;
+        }
+
+        .card a {
+            color: #26734d;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .user-panel {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-name {
+            color: #26352b;
+            font-size: 14px;
+        }
+
+        .logout-button {
+            background: #26734d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 15px;
+            cursor: pointer;
+        }
+
+        .auth-links {
+            margin-left: auto;
+            display: flex;
+            gap: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718078;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            nav {
+                padding: 15px 20px;
+            }
+
+            .user-panel,
+            .auth-links {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Продуктовый магазин</h1>
+    <p>Информационно-справочная система управления магазином</p>
+</header>
+
+<nav>
+    <a href="/">Главная</a>
+    <a href="/products">Товары</a>
+    <a href="/statistics">Статистика</a>
+    <a href="/about">Об авторе</a>
+
+    <a href="/users" sec:authorize="hasRole('ADMIN')">
+        Сотрудники
+    </a>
+
+    <div class="user-panel" sec:authorize="isAuthenticated()">
+        <span class="user-name">
+            Пользователь:
+            <strong sec:authentication="name"></strong>
+        </span>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="logout-button">
+                Выйти
+            </button>
+        </form>
+    </div>
+
+    <div class="auth-links" sec:authorize="isAnonymous()">
+        <a href="/login">Войти</a>
+        <a href="/register">Регистрация</a>
+    </div>
+</nav>
+
+<main>
+
+    <section class="welcome">
+        <h2>Добро пожаловать!</h2>
+
+        <p>
+            Информационная система предназначена для удобного
+            управления товарами и основными процессами продуктового магазина.
+        </p>
+
+        <p>
+            Сотрудники могут просматривать информацию,
+            работать с ассортиментом и отслеживать показатели магазина.
+        </p>
+    </section>
+
+    <section class="cards">
+
+        <div class="card">
+            <h3>Товары</h3>
+            <p>Просмотр и управление ассортиментом магазина.</p>
+            <a href="/products">Перейти к товарам →</a>
+        </div>
+
+        <div class="card">
+            <h3>Статистика</h3>
+            <p>Основные показатели и аналитика магазина.</p>
+            <a href="/statistics">Посмотреть статистику →</a>
+        </div>
+
+        <div class="card" sec:authorize="hasRole('ADMIN')">
+            <h3>Сотрудники</h3>
+            <p>Просмотр учетных записей сотрудников.</p>
+            <a href="/users">Открыть список →</a>
+        </div>
+
+        <div class="card">
+            <h3>Об авторе</h3>
+            <p>Информация об авторе и технологиях проекта.</p>
+            <a href="/about">Подробнее →</a>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Информационно-справочная система продуктового магазина
+</footer>
+
+</body>
+</html>

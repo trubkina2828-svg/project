@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сотрудники</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6f4;
+            color: #26352b;
+        }
+
+        header {
+            background: #26734d;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            background: white;
+            padding: 15px 40px;
+        }
+
+        nav a {
+            color: #26734d;
+            text-decoration: none;
+            margin-right: 25px;
+            font-weight: bold;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5ebe7;
+        }
+
+        th {
+            background: #eaf2ed;
+            color: #26734d;
+        }
+
+        select, button {
+            padding: 9px 12px;
+            border-radius: 6px;
+            border: 1px solid #d5ded8;
+        }
+
+        button {
+            background: #26734d;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover:not(:disabled) {
+            background: #1d5c3d;
+        }
+
+        button:disabled {
+            background: #aab8af;
+            cursor: not-allowed;
+        }
+
+        .error {
+            color: #c0392b;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #718078;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Управление сотрудниками</h1>
+    <p>Просмотр учетных записей и назначение ролей</p>
+</header>
+
+<nav>
+    <a href="/">Главная</a>
+    <a href="/products">Товары</a>
+    <a href="/statistics">Статистика</a>
+    <a href="/about">Об авторе</a>
+</nav>
+
+<main>
+    <section class="panel">
+        <h2>Список сотрудников</h2>
+
+        <p class="error"
+           th:if="${error != null}"
+           th:text="${error}">
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>ФИО</th>
+                    <th>Логин</th>
+                    <th>Email</th>
+                    <th>Роль</th>
+                    <th>Управление</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="user : ${users}">
+                    <td th:text="${user.id}"></td>
+                    <td th:text="${user.fullName}"></td>
+                    <td th:text="${user.username}"></td>
+                    <td th:text="${user.email}"></td>
+                    <td th:text="${user.role}"></td>
+
+                    <td>
+                        <form th:action="@{/users/change-role}"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="userId"
+                                   th:value="${user.id}">
+
+                            <select name="role"
+                                    th:disabled="${user.username == currentUsername}">
+                                <option value="ADMIN"
+                                        th:selected="${user.role == 'ADMIN'}">
+                                    Администратор
+                                </option>
+
+                                <option value="SELLER"
+                                        th:selected="${user.role == 'SELLER'}">
+                                    Продавец
+                                </option>
+
+                                <option value="WAREHOUSE"
+                                        th:selected="${user.role == 'WAREHOUSE'}">
+                                    Работник склада
+                                </option>
+                            </select>
+
+                            <button type="submit"
+                                    th:disabled="${user.username == currentUsername}">
+                                Сохранить
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(users)}">
+                    <td colspan="6" class="empty">
+                        Сотрудники пока не зарегистрированы
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

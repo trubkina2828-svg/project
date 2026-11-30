@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Об авторе</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6f4;
+            color: #26352b;
+        }
+
+        header {
+            background: #26734d;
+            color: white;
+            padding: 22px 40px;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            line-height: 1.7;
+        }
+
+        h2 {
+            color: #26734d;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #26734d;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Продуктовый магазин</h1>
+</header>
+
+<main>
+    <section class="card">
+        <h2>Об авторе</h2>
+
+        <p>
+            Данная информационно-справочная система разработана
+            в рамках учебного проекта.
+        </p>
+
+        <p>
+            Цель проекта — автоматизация учёта товаров,
+            управления складскими остатками и работы сотрудников
+            продуктового магазина.
+        </p>
+
+        <h3>Используемые технологии</h3>
+
+        <ul>
+            <li>Java</li>
+            <li>Spring Boot</li>
+            <li>Spring Security</li>
+            <li>Hibernate и JPA</li>
+            <li>MySQL</li>
+            <li>Thymeleaf</li>
+            <li>HTML и CSS</li>
+        </ul>
+
+        <p>
+            Автор: <strong>Трубкина Н.А.</strong>
+        </p>
+
+        <a href="/">Вернуться на главную</a>
+    </section>
+</main>
+
+</body>
+</html>

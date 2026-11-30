@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6f4;
+            color: #26352b;
+        }
+
+        header {
+            background: #26734d;
+            color: white;
+            padding: 22px 40px;
+        }
+
+        main {
+            max-width: 430px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h2 { color: #26734d; }
+
+        label {
+            display: block;
+            margin: 18px 0 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5ded8;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #26734d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .message {
+            margin-top: 15px;
+            color: #26734d;
+        }
+
+        .error { color: #c0392b; }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #26734d;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Продуктовый магазин</h1>
+</header>
+
+<main>
+    <section class="card">
+        <h2>Вход в систему</h2>
+
+        <p>Введите логин и пароль для входа.</p>
+
+        <form th:action="@{/login}" method="post">
+
+            <label>Логин</label>
+            <input type="text"
+                   name="username"
+                   placeholder="Ваш логин"
+                   required>
+
+            <label>Пароль</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Ваш пароль"
+                   required>
+
+            <button type="submit">Войти</button>
+        </form>
+
+        <p class="message error" th:if="${param.error}">
+            Неверный логин или пароль.
+        </p>
+
+        <p class="message" th:if="${param.registered}">
+            Регистрация прошла успешно. Теперь войдите в систему.
+        </p>
+
+        <p class="message" th:if="${param.logout}">
+            Вы вышли из системы.
+        </p>
+
+        <a href="/register">Зарегистрироваться</a>
+        <a href="/">На главную</a>
+    </section>
+</main>
+
+</body>
+</html>
